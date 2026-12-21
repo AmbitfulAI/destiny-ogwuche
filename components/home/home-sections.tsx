@@ -27,21 +27,23 @@ function MoreLink({ href, children }: { href: string; children: React.ReactNode 
 /* 1. Opening: who, what, and a way in */
 export function Hero() {
   return (
-    <section className="pt-28 pb-14 md:pt-36 md:pb-20">
-      <div className={`${container} grid gap-12 lg:grid-cols-12 lg:gap-14`}>
+    <section className="pt-24 pb-12 md:pt-36 md:pb-20">
+      <div className={`${container} grid gap-10 lg:grid-cols-12 lg:gap-14`}>
         <div className="lg:col-span-7 lg:pt-4">
-          <Label>Destiny Ogwuche · Engineer, founder, author · Amsterdam</Label>
-          <h1 className="serif mt-6 text-[2.5rem] leading-[1.08] text-(--s-ink) md:text-[3.5rem] lg:text-[4rem]">
+          <Label>
+            <span className="hidden sm:inline">Destiny Ogwuche · </span>Engineer, founder, author<span className="hidden sm:inline"> · Amsterdam</span>
+          </Label>
+          <h1 className="serif mt-5 text-[2.375rem] leading-[1.08] md:mt-6 text-(--s-ink) md:text-[3.5rem] lg:text-[4rem]">
             I build hard technology, and I study why it grows in some places and not in others.
           </h1>
-          <p className="mt-8 max-w-[60ch] text-[1.0625rem] leading-[1.7] text-(--s-ink-2)">
+          <p className="mt-6 max-w-[60ch] text-[1rem] leading-[1.7] text-(--s-ink-2) md:mt-8 md:text-[1.0625rem]">
             For eight years I have built and tested hard technology: a waste-to-electricity bioreactor in Nigeria, then
             lithography systems at ASML, carbon capture at Skytree, marine instruments at Nortek and the world&apos;s first
-            autonomous blood-drawing robot at Vitestro. I grew up in Otukpo, Nigeria. My doctoral research, and the book
+            autonomous blood-drawing robot at Vitestro. I grew up in Nigeria. My doctoral research, and the book
             that came out of it, ask why this kind of work is still so hard to do at home, and what would change that.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link href="/book/sample" className="s-btn s-btn-solid">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-10">
+            <Link href="/book/sample" className="s-btn s-btn-solid w-full justify-center sm:w-auto">
               Read the opening of my book
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -51,8 +53,8 @@ export function Hero() {
           </div>
         </div>
 
-        <figure className="lg:col-span-5">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-[3px] bg-(--s-line) lg:ml-auto">
+        <figure className="-order-1 lg:order-none lg:col-span-5">
+          <div className="relative mx-auto aspect-[4/3] w-full max-w-[460px] sm:aspect-[4/5] overflow-hidden rounded-[3px] bg-(--s-line) lg:ml-auto">
             <Image
               src={portrait}
               alt="Portrait of Destiny Ogwuche"
@@ -60,7 +62,7 @@ export function Hero() {
               priority
               placeholder="blur"
               sizes="(min-width: 1024px) 460px, 90vw"
-              className="object-cover object-top"
+              className="object-cover object-[50%_18%] sm:object-top"
             />
           </div>
         </figure>
@@ -109,10 +111,10 @@ const photos = [
 
 export function Proof() {
   return (
-    <section className="py-16 md:py-24" aria-label="Photographs from the work">
-      <div className={`${container} grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5`}>
+    <section className="py-14 md:py-24" aria-label="Photographs from the work">
+      <div className={`${container} -mx-0 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto pb-2 [scrollbar-width:none] md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:pb-0`}>
         {photos.map((p) => (
-          <figure key={p.caption}>
+          <figure key={p.caption} className="w-[72%] shrink-0 snap-start sm:w-[44%] md:w-auto">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[3px] bg-(--s-line)">
               <Image src={p.src} alt={p.alt} fill placeholder="blur" sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" style={{ objectPosition: p.pos }} />
             </div>
@@ -172,7 +174,7 @@ export function BookBand() {
     <section className="bg-(--s-dark) py-20 text-(--s-dark-ink) md:py-28" aria-labelledby="home-book">
       <div className={`${container} grid items-center gap-12 lg:grid-cols-12 lg:gap-16`}>
         <div className="lg:col-span-4">
-          <Link href={book.path} className="mx-auto block w-52 md:w-60 lg:mx-0">
+          <Link href={book.path} className="mx-auto block w-40 sm:w-52 md:w-60 lg:mx-0">
             <Image
               src={book.coverPath}
               alt={`Cover of ${book.fullTitle}`}
@@ -215,7 +217,7 @@ const ideaSlugs = ["the-gate", "software-trap", "substitution-tax", "drive-and-d
 export function Ideas() {
   const list = ideaSlugs.map((s) => ideas.find((i) => i.slug === s)).filter(Boolean) as typeof ideas
   return (
-    <section className="py-20 md:py-28" aria-labelledby="home-ideas">
+    <section className="py-16 md:py-28" aria-labelledby="home-ideas">
       <div className={`${container} grid gap-10 lg:grid-cols-12 lg:gap-14`}>
         <div className="lg:col-span-4">
           <h2 id="home-ideas" className="serif text-[2rem] leading-tight md:text-[2.5rem]">
@@ -248,7 +250,7 @@ const offers = [
 
 export function WorkWithMe() {
   return (
-    <section className="bg-(--s-surface) py-20 md:py-28" aria-labelledby="home-work">
+    <section className="bg-(--s-surface) py-16 md:py-28" aria-labelledby="home-work">
       <div className={container}>
         <h2 id="home-work" className="serif text-[2rem] leading-tight md:text-[2.5rem]">
           Work with me
@@ -317,7 +319,7 @@ export function Press() {
 /* 9. Contact */
 export function Contact() {
   return (
-    <section className="border-t border-(--s-line) py-24 md:py-32">
+    <section className="border-t border-(--s-line) py-20 md:py-32">
       <div className={container}>
         <p className="serif max-w-[22ch] text-[2.25rem] leading-[1.1] md:text-[3.5rem]">
           Building something hard? I would like to hear about it.

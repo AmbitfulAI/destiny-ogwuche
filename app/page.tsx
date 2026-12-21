@@ -1,12 +1,7 @@
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
-import { HomeHero } from "@/components/home-hero"
-import { HomeStats } from "@/components/home-stats"
-import { PersonaCards } from "@/components/persona-cards"
-import { HomeHighlights } from "@/components/home-highlights"
-import { Featured } from "@/components/featured"
 import { Footer } from "@/components/footer"
-import { BookFeature } from "@/components/book/book-feature"
+import { Hero, Now, Proof, Path, BookBand, Ideas, WorkWithMe, Press, Contact } from "@/components/home/home-sections"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -14,15 +9,20 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <div className="site min-h-screen bg-(--s-bg)">
       <Navigation />
-      <HomeHero />
-      <BookFeature />
-      <HomeStats />
-      <Featured />
-      <PersonaCards />
-      <HomeHighlights />
+      <main>
+        <Hero />
+        <Now />
+        <Proof />
+        <Path />
+        <BookBand />
+        <Ideas />
+        <WorkWithMe />
+        <Press />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </div>
   )
 }

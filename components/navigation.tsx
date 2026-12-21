@@ -1,229 +1,161 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X, ChevronDown, ArrowRight } from "lucide-react"
+import { ChevronDown, Menu, X } from "lucide-react"
 import { ThemeToggle } from "./theme-toggle"
-import Image from "next/image"
+
+const primary = [
+  { href: "/about", label: "About" },
+  { href: "/experience", label: "Experience" },
+  { href: "/ventures", label: "Ventures" },
+  { href: "/research", label: "Research" },
+  { href: "/book/towards-deep-tech-in-africa", label: "Book" },
+  { href: "/speaking", label: "Speaking" },
+]
+
+const more = [
+  { href: "/ideas", label: "Ideas" },
+  { href: "/reading-list", label: "Reading list" },
+  { href: "/journal", label: "Journal" },
+  { href: "/journal/photos", label: "Photos" },
+  { href: "/awards", label: "Awards" },
+  { href: "/press", label: "Press" },
+]
 
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [impactOpen, setImpactOpen] = useState(false)
-  const [mediaOpen, setMediaOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const moreRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  const mainLinks = [
-    { href: "/", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/experience", label: "Experience" },
-    { href: "/book/towards-deep-tech-in-africa", label: "Book" },
-  ]
+  useEffect(() => {
+    setOpen(false)
+    setMoreOpen(false)
+  }, [pathname])
 
-  const impactLinks = [
-    { href: "/ventures", label: "Ventures" },
-    { href: "/research", label: "Research" },
-    { href: "/ideas", label: "Ideas" },
-    { href: "/speaking", label: "Speaking" },
-  ]
+  useEffect(() => {
+    if (!moreOpen) return
+    const close = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false)
+    }
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setMoreOpen(false)
+    document.addEventListener("mousedown", close)
+    document.addEventListener("keydown", esc)
+    return () => {
+      document.removeEventListener("mousedown", close)
+      document.removeEventListener("keydown", esc)
+    }
+  }, [moreOpen])
 
-  const mediaLinks = [
-    { href: "/journal", label: "Journal" },
-    { href: "/journal/photos", label: "Photos" },
-    { href: "/awards", label: "Awards" },
-    { href: "/press", label: "Press" },
-  ]
-
-  const isImpactActive = impactLinks.some(link => pathname === link.href || pathname.startsWith(`${link.href}/`))
-  const isMediaActive = mediaLinks.some(link => pathname === link.href)
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+  const moreActive = more.some((l) => isActive(l.href))
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-100 transition-all duration-500 ${scrolled
-        ? "py-3 bg-background/80 backdrop-blur-xl border-b border-border shadow-sm"
-        : "py-6 bg-transparent"
-        }`}
+    <header
+      className={`site fixed inset-x-0 top-0 z-100 transition-colors duration-300 ${
+        scrolled || open ? "bg-(--s-bg)/95 backdrop-blur border-b border-(--s-line)" : "bg-(--s-bg) border-b border-transparent"
+      }`}
     >
-      <div className="container mx-auto px-6 lg:px-12">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="group flex items-center gap-2">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary transition-all duration-500">
-              <Image src="/favicon.ico" alt="Destiny Logo" width={24} height={24} className="rounded-sm" />
-            </div>
-            <span className="font-serif text-xl font-medium text-foreground tracking-widest hidden sm:block group-hover:translate-x-1 transition-transform duration-500">
-              OGWUCHE
-            </span>
-          </Link>
+      <nav className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 lg:px-10" aria-label="Main">
+        <Link href="/" className="text-[1.0625rem] font-medium tracking-[-0.01em] text-(--s-ink)">
+          Destiny Ogwuche
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-10">
-            {mainLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-[11px] font-bold tracking-[0.2em] uppercase transition-all hover:text-primary ${pathname === link.href
-                  ? "text-primary px-2"
-                  : "text-muted-foreground"
-                  }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-
-            {/* Impact Dropdown */}
-            <div className="relative group/impact">
-              <button
-                onMouseEnter={() => setImpactOpen(true)}
-                className={`flex items-center gap-1 text-[11px] font-bold tracking-[0.2em] uppercase transition-all hover:text-primary ${isImpactActive ? "text-primary" : "text-muted-foreground"
-                  }`}
-              >
-                Impact
-                <ChevronDown className={`h-3 w-3 transition-transform duration-300 group-hover/impact:rotate-180`} />
-              </button>
-
-              <div
-                onMouseLeave={() => setImpactOpen(false)}
-                className={`absolute top-full left-1/2 -translate-x-1/2 pt-4 transition-all duration-300 ${impactOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-2 pointer-events-none"
-                  }`}
-              >
-                <div className="w-56 bg-background/95 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-3 overflow-hidden">
-                  {impactLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={`flex items-center justify-between group/item px-4 py-3 rounded-lg text-[10px] font-bold tracking-widest uppercase transition-all hover:bg-primary hover:text-primary-foreground ${pathname === link.href ? "bg-primary/5 text-primary" : "text-muted-foreground"
-                        }`}
-                      onClick={() => setImpactOpen(false)}
-                    >
-                      {link.label}
-                      <ArrowRight className="w-3 h-3 opacity-0 -translate-x-2 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Media Dropdown */}
-            <div className="relative group/media">
-              <button
-                onMouseEnter={() => setMediaOpen(true)}
-                className={`flex items-center gap-1 text-[11px] font-bold tracking-[0.2em] uppercase transition-all hover:text-primary ${isMediaActive ? "text-primary" : "text-muted-foreground"
-                  }`}
-              >
-                Media
-                <ChevronDown className={`h-3 w-3 transition-transform duration-300 group-hover/media:rotate-180`} />
-              </button>
-
-              <div
-                onMouseLeave={() => setMediaOpen(false)}
-                className={`absolute top-full left-1/2 -translate-x-1/2 pt-4 transition-all duration-300 ${mediaOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-2 pointer-events-none"
-                  }`}
-              >
-                <div className="w-56 bg-background/95 backdrop-blur-xl border border-border rounded-xl shadow-2xl p-3 overflow-hidden">
-                  {mediaLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={`flex items-center justify-between group/item px-4 py-3 rounded-lg text-[10px] font-bold tracking-widest uppercase transition-all hover:bg-primary hover:text-primary-foreground ${pathname === link.href ? "bg-primary/5 text-primary" : "text-muted-foreground"
-                        }`}
-                      onClick={() => setMediaOpen(false)}
-                    >
-                      {link.label}
-                      <ArrowRight className="w-3 h-3 opacity-0 -translate-x-2 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <ThemeToggle />
-              <Link
-                href="/contact"
-                className="inline-flex items-center h-10 px-6 bg-primary text-primary-foreground text-[10px] font-bold tracking-[0.2em] uppercase rounded-full hover:bg-foreground hover:text-background transition-all"
-              >
-                Contact
-              </Link>
-            </div>
-          </div>
-
-          {/* Mobile Actions */}
-          <div className="flex lg:hidden items-center gap-3">
-            <ThemeToggle />
-            <button
-              className="p-3 bg-secondary/50 rounded-xl text-foreground"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Close menu" : "Open menu"}
+        <div className="hidden items-center gap-7 lg:flex">
+          {primary.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={isActive(l.href) ? "page" : undefined}
+              className={`text-[0.9375rem] transition-colors hover:text-(--s-ink) ${
+                isActive(l.href) ? "text-(--s-ink)" : "text-(--s-ink-2)"
+              }`}
             >
-              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {l.label}
+            </Link>
+          ))}
+
+          <div className="relative" ref={moreRef}>
+            <button
+              type="button"
+              onClick={() => setMoreOpen((v) => !v)}
+              aria-expanded={moreOpen}
+              aria-haspopup="true"
+              className={`flex items-center gap-1 text-[0.9375rem] transition-colors hover:text-(--s-ink) ${
+                moreActive ? "text-(--s-ink)" : "text-(--s-ink-2)"
+              }`}
+            >
+              More
+              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${moreOpen ? "rotate-180" : ""}`} aria-hidden="true" />
             </button>
+            {moreOpen && (
+              <div className="absolute right-0 top-full mt-3 w-48 rounded-md border border-(--s-line) bg-(--s-surface) py-2 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+                {more.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className={`block px-4 py-2 text-[0.9375rem] hover:bg-(--s-bg) ${
+                      isActive(l.href) ? "text-(--s-ink)" : "text-(--s-ink-2)"
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
+
+          <ThemeToggle />
+          <Link href="/contact" className="s-btn s-btn-solid h-9! px-4! text-[0.875rem]!">
+            Contact
+          </Link>
         </div>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="lg:hidden fixed inset-x-0 top-[72px] bg-background/95 backdrop-blur-xl border-b border-border py-8 px-6 animate-in slide-in-from-top-4 duration-300">
-            <div className="flex flex-col gap-6">
-              {mainLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`text-sm font-bold tracking-widest uppercase transition-colors ${pathname === link.href ? "text-primary" : "text-muted-foreground"
-                    }`}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.label}
-                </Link>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="flex h-10 w-10 items-center justify-center text-(--s-ink)"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div className="border-t border-(--s-line) bg-(--s-bg) lg:hidden">
+          <div className="mx-auto max-w-[1200px] px-6 py-6">
+            <ul className="grid gap-1">
+              {[...primary, ...more].map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className={`block py-2 text-[1.0625rem] ${isActive(l.href) ? "text-(--s-ink)" : "text-(--s-ink-2)"}`}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
               ))}
-
-              <div className="pt-6 border-t border-border space-y-4">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/40">Impact</span>
-                {impactLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`block text-sm font-bold tracking-widest uppercase transition-colors ${pathname === link.href ? "text-primary" : "text-muted-foreground"
-                      }`}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-
-              <div className="pt-6 border-t border-border space-y-4">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/40">Media</span>
-                {mediaLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`block text-sm font-bold tracking-widest uppercase transition-colors ${pathname === link.href ? "text-primary" : "text-muted-foreground"
-                      }`}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-
-              <Link
-                href="/contact"
-                className="mt-4 flex items-center justify-center h-14 bg-primary text-primary-foreground text-xs font-bold tracking-[0.2em] uppercase rounded-full"
-                onClick={() => setIsOpen(false)}
-              >
-                Get In Touch
-              </Link>
-            </div>
+            </ul>
+            <Link href="/contact" className="s-btn s-btn-solid mt-6 w-full justify-center">
+              Contact
+            </Link>
           </div>
-        )}
-      </div>
-    </nav>
+        </div>
+      )}
+    </header>
   )
 }

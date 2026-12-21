@@ -48,7 +48,7 @@ export const book = {
   coverPath: "/images/book/cover.jpg",
   shareImagePath: "/images/book/share.jpg",
   // Shown on the site until a confirmed date and pre-order links exist.
-  launchLabel: "Coming January 2027",
+  launchLabel: "Coming soon",
   preorderLinks: [] as { label: string; url: string }[],
   inLanguage: "en",
   genre: ["Innovation", "Technology policy", "Economic development", "Entrepreneurship"],
@@ -149,7 +149,7 @@ export const book = {
     },
     {
       q: "When is the book published?",
-      a: "The book is planned for January 2027. Sign up for the free sample chapter to hear first when pre-orders open.", // TODO: update when the date is confirmed
+      a: "The publication date will be announced soon. Sign up for the free sample chapter to hear first when the date is confirmed and pre-orders open.", // TODO: update when the date is confirmed
     },
   ],
 };

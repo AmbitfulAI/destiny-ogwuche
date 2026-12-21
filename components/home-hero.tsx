@@ -35,7 +35,7 @@ export function HomeHero() {
             I work on one question: why does deep technology grow in some places and not in others?
           </p>
           <p className="settle settle-delay-2 mt-6 max-w-[34rem] text-[1.05rem] leading-relaxed text-[#C9D3CC]">
-            I have spent ten years building and validating hard technology, from a waste-to-electricity bioreactor in Nigeria to extreme ultraviolet lithography at ASML and the world&apos;s first autonomous blood-drawing robot at Vitestro. My book on what it takes to build deep tech in Africa comes out in January 2027.
+            I have spent ten years building and validating hard technology, from a waste-to-electricity bioreactor in Nigeria to extreme ultraviolet lithography at ASML and the world&apos;s first autonomous blood-drawing robot at Vitestro. My book on what it takes to build deep tech in Africa is coming soon.
           </p>
           <div className="settle settle-delay-3 mt-10 flex flex-wrap gap-3">
             <ActionLink href="/book/towards-deep-tech-in-africa" variant="solid-on-dark">

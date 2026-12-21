@@ -156,3 +156,65 @@
 ::-webkit-scrollbar-thumb {
   @apply bg-muted/50 rounded-full border-4 border-solid border-background hover:bg-muted transition-colors;
 }
+
+/* ---------- Homepage, navigation and footer: clean editorial system ---------- */
+.site {
+  --s-bg: #f7f6f2;
+  --s-surface: #ffffff;
+  --s-ink: #14171a;
+  --s-ink-2: #4a4f55;
+  --s-ink-3: #7b8087;
+  --s-line: #dedbd3;
+  --s-accent: #1d4ed8;
+  --s-dark: #101418;
+  --s-dark-ink: #eceae4;
+  --s-dark-ink-2: #a4a7ab;
+  --s-dark-line: #2a2f35;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  color: var(--s-ink);
+  font-feature-settings: normal;
+}
+.dark .site {
+  --s-bg: #111417;
+  --s-surface: #171b1f;
+  --s-ink: #eceae4;
+  --s-ink-2: #b3b6ba;
+  --s-ink-3: #868a90;
+  --s-line: #2a2f35;
+  --s-accent: #7aa2ff;
+  --s-dark: #1b2026;
+}
+.site h1, .site h2, .site h3, .site h4 {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+.site .serif {
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+}
+.site .mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  letter-spacing: 0;
+}
+.site .s-link {
+  text-decoration: underline;
+  text-decoration-color: var(--s-line);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color .2s, color .2s;
+}
+.site .s-link:hover { text-decoration-color: currentColor; }
+.site .s-btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  height: 44px; padding: 0 1.25rem; border-radius: 6px;
+  font-size: .9375rem; font-weight: 500;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.site .s-btn-solid { background: var(--s-ink); color: var(--s-bg); }
+.site .s-btn-solid:hover { background: var(--s-accent); color: #fff; }
+.site .s-btn-line { border: 1px solid var(--s-line); color: var(--s-ink); }
+.site .s-btn-line:hover { border-color: var(--s-ink); }
+.site :focus-visible { outline: 2px solid var(--s-accent); outline-offset: 3px; border-radius: 4px; }

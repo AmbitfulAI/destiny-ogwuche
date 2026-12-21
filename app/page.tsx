@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { Hero, BookBand, Work, Ventures, Research, Recognition, Press, Contact } from "@/components/home/home-sections"
+import { Hero, Now, Proof, Path, BookBand, Ideas, WorkWithMe, Press, Contact } from "@/components/home/home-sections"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -13,11 +13,12 @@ export default function HomePage() {
       <Navigation />
       <main>
         <Hero />
+        <Now />
+        <Proof />
+        <Path />
         <BookBand />
-        <Work />
-        <Ventures />
-        <Research />
-        <Recognition />
+        <Ideas />
+        <WorkWithMe />
         <Press />
         <Contact />
       </main>

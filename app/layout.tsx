@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
+import '@fontsource-variable/source-serif-4/opsz.css'
 import './globals.css'
 
 const inter = Inter({

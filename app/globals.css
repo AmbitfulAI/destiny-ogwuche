@@ -186,8 +186,14 @@
 }
 .site h1, .site h2, .site h3, .site h4 {
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   font-weight: 500;
+}
+.site .serif {
+  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
 }
 .site .mono {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
